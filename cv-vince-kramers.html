@@ -151,7 +151,7 @@
 
     /* Hobbies */
     .hobbies {
-      margin-bottom: 32px;
+      margin-bottom: 0;
     }
 
     .hobby-list {
@@ -170,9 +170,10 @@
     }
 
     .hobby-list li span { font-size: 0.9rem; }
+    .hobby-list li span[data-i18n] { font-size: inherit; }
 
     /* Profile */
-    .profiel { margin-bottom: 0; }
+    .profiel { margin-bottom: 32px; }
 
     .profiel p {
       font-size: 0.75rem;
@@ -240,7 +241,7 @@
     .tl-item {
       position: relative;
       z-index: 1;
-      margin-bottom: 6px;
+      margin-bottom: -6px; /* kaartjes wisselen links/rechts, dus mogen iets in elkaar schuiven: houdt 6 kaartjes op één A4 */
       top: -20px;
     }
 
@@ -279,6 +280,7 @@
     }
 
     .tl-years span { margin: 0 4px; }
+    .tl-years span[data-i18n] { margin: 0; }
 
     .tl-role {
       font-size: 0.68rem;
@@ -420,11 +422,48 @@
       .left-cta { display: none; }
     }
 
-    /* ═══ Download button ═══ */
-    .download-btn {
+    /* ═══ Knoppen rechtsonder: taal + download ═══ */
+    .actions {
       position: fixed;
       bottom: 28px;
       right: 28px;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--left-bg);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .lang-switch button {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--left-text-mid);
+      background: none;
+      border: none;
+      border-radius: 7px;
+      padding: 0 10px;
+      align-self: stretch;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-switch button:hover { color: var(--left-text); }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--right-bg);
+      color: var(--left-bg);
+    }
+
+    /* ═══ Download button ═══ */
+    .download-btn {
       background: var(--left-bg);
       color: var(--left-text);
       border: none;
@@ -439,7 +478,6 @@
       gap: 8px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.2);
       transition: transform 0.15s, box-shadow 0.15s;
-      z-index: 100;
     }
     .download-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
     .download-btn svg { width: 16px; height: 16px; fill: var(--left-text); }
@@ -450,7 +488,7 @@
       .cv { box-shadow: none; border: none; border-radius: 0; width: 100%; min-height: 100vh; }
       .left { border-radius: 0; }
       .right { border-radius: 0; }
-      .download-btn { display: none; }
+      .actions { display: none; }
 
       @page {
         size: A4;
@@ -518,7 +556,7 @@
     <ul class="contact-list">
       <li>
         <span class="c-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg></span>
-        <a href="tel:+31618134141">0618134141</a>
+        <a href="tel:+31618134141" data-i18n="contact.phone">0618134141</a>
       </li>
       <li>
         <span class="c-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
@@ -530,7 +568,7 @@
       </li>
       <li>
         <span class="c-icon"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></span>
-        09/03/1996
+        <span data-i18n="contact.dob">09/03/1996</span>
       </li>
       <li>
         <span class="c-icon"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
@@ -538,21 +576,21 @@
       </li>
     </ul>
 
-    <!-- Hobbies -->
-    <div class="hobbies">
-      <div class="left-title">Hobby's</div>
-      <ul class="hobby-list">
-        <li><span>&#9835;</span> Festivals</li>
-        <li><img src="Media/3d printing icon colored.png" alt="3D" style="width:16px;height:16px;object-fit:contain;vertical-align:middle"> 3D Printen</li>
-      </ul>
-    </div>
-
     <!-- Profiel -->
     <div class="profiel">
-      <div class="left-title">Profiel</div>
-      <p>Na de HAVO startte ik met Informatica, maar merkte al snel dat mijn passie lag bij e-commerce, branding en productpresentatie. Na mijn propedeuse werkte ik zes jaar bij Apple, waar ik mijn soft skills verder ontwikkelde en ervaring opdeed met customer journeys en branding.</p>
-      <p>Tegelijkertijd ontwikkelde ik mijn eigen merk, waarbij ik mijn ondernemerschap en hard skills aanscherpte: van productontwikkeling, marketing, logistiek en administratie tot grafische vormgeving, eventorganisatie en het opzetten van websites.</p>
-      <p>Deze combinatie maakt mij veelzijdig: ik weet hoe ik een onderscheidende customer journey creëer en conversie optimaliseer. Na vijf jaar als fulltime ondernemer mis ik echter de samenwerking en gedeelde doelen binnen een team, en ben ik klaar voor een nieuwe uitdaging.</p>
+      <div class="left-title" data-i18n="profile.title">Profiel</div>
+      <p data-i18n="profile.p1">Na de HAVO startte ik met Informatica, maar merkte al snel dat mijn passie lag bij e-commerce, branding en productpresentatie. Na mijn propedeuse werkte ik zes jaar bij Apple, waar ik mijn soft skills verder ontwikkelde en ervaring opdeed met customer journeys en branding.</p>
+      <p data-i18n="profile.p2">Tegelijkertijd ontwikkelde ik mijn eigen merk, waarbij ik mijn ondernemerschap en hard skills aanscherpte: van productontwikkeling, marketing, logistiek en administratie tot grafische vormgeving, eventorganisatie en het opzetten van websites.</p>
+      <p data-i18n="profile.p3">Deze combinatie maakt mij veelzijdig: ik weet hoe ik een onderscheidende customer journey creëer en conversie optimaliseer. Na vijf jaar als fulltime ondernemer koos ik in april 2026 weer voor een team. Als Head of Marketing bij 3D4M zet ik die ervaring nu in, samen met collega's en gedeelde doelen.</p>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="hobbies">
+      <div class="left-title" data-i18n="hobbies.title">Hobby's</div>
+      <ul class="hobby-list">
+        <li><span>&#9835;</span> Festivals</li>
+        <li><img src="Media/3d printing icon colored.png" alt="3D" style="width:16px;height:16px;object-fit:contain;vertical-align:middle"> <span data-i18n="hobbies.3d">3D Printen</span></li>
+      </ul>
     </div>
 
     <!-- CTA -->
@@ -578,11 +616,11 @@
 
     <!-- TIJDLIJN -->
     <div class="tijdlijn-section">
-      <div class="tijdlijn-label">Tijdlijn</div>
+      <div class="tijdlijn-label" data-i18n="timeline.title">Tijdlijn</div>
 
       <div class="timeline-wrap">
 
-        <svg class="curve-svg" viewBox="0 0 420 530" preserveAspectRatio="none">
+        <svg class="curve-svg" viewBox="0 0 420 625" preserveAspectRatio="none">
           <defs>
             <marker id="arrowhead" markerWidth="6" markerHeight="5" refX="3" refY="2.5" orient="auto">
               <polygon points="0 0.5, 5 2.5, 0 4.5" fill="var(--right-text)" />
@@ -594,7 +632,8 @@
                    S 340 205, 340 255
                    S 80 280, 80 330
                    S 340 355, 340 405
-                   S 280 480, 234 530" marker-end="url(#arrowhead)" />
+                   S 80 450, 80 500
+                   S 140 575, 186 625" marker-end="url(#arrowhead)" />
         </svg>
 
         <!-- HAVO -->
@@ -602,7 +641,7 @@
           <div class="tl-card">
             <div class="tl-type">diploma</div>
             <div class="tl-years">2008 <span>&#10141;</span> 2014</div>
-            <div class="tl-role">HAVO</div>
+            <div class="tl-role" data-i18n="tl.havo">HAVO</div>
             <div class="tl-place">Coornhert Lyceum, Haarlem</div>
           </div>
         </div>
@@ -610,17 +649,17 @@
         <!-- HBO Informatica -->
         <div class="tl-item offset-left" style="padding-right:40%;">
           <div class="tl-card">
-            <div class="tl-type">propedeuse</div>
+            <div class="tl-type" data-i18n="tl.propedeuse">propedeuse</div>
             <div class="tl-years">2014 <span>&#10141;</span> 2015</div>
-            <div class="tl-role">HBO Informatica</div>
-            <div class="tl-place">Hogeschool Leiden</div>
+            <div class="tl-role" data-i18n="tl.hbo">HBO Informatica</div>
+            <div class="tl-place" data-i18n="tl.hbo.place">Hogeschool Leiden</div>
           </div>
         </div>
 
         <!-- Apple -->
         <div class="tl-item offset-right" style="padding-left:35%;">
           <div class="tl-card">
-            <div class="tl-type">werk</div>
+            <div class="tl-type" data-i18n="tl.work">werk</div>
             <div class="tl-years">2015 <span>&#10141;</span> 2021</div>
             <div class="tl-role">Product, Operations</div>
             <div class="tl-place">Apple Inc., Haarlem</div>
@@ -630,9 +669,9 @@
         <!-- MATTISE -->
         <div class="tl-item offset-left" style="padding-right:35%;">
           <div class="tl-card">
-            <div class="tl-type">werk</div>
-            <div class="tl-years">2017 <span>&#10141;</span> 2025</div>
-            <div class="tl-role">Eigenaar accessoiremerk</div>
+            <div class="tl-type" data-i18n="tl.work">werk</div>
+            <div class="tl-years">2017 <span>&#10141;</span> 2026</div>
+            <div class="tl-role" data-i18n="tl.mattise">Eigenaar accessoiremerk</div>
             <div class="tl-place"><a href="https://mattise.nl" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--right-text-muted)">mattise.nl</a>, Haarlem</div>
           </div>
         </div>
@@ -640,10 +679,20 @@
         <!-- MATTORI -->
         <div class="tl-item offset-right" style="padding-left:30%;">
           <div class="tl-card">
-            <div class="tl-type">werk</div>
-            <div class="tl-years">2025 <span>&#10141;</span> nu</div>
-            <div class="tl-role">Eigenaar webshop</div>
+            <div class="tl-type" data-i18n="tl.work">werk</div>
+            <div class="tl-years">2025 <span>&#10141;</span> 2026</div>
+            <div class="tl-role" data-i18n="tl.mattori">Eigenaar webshop</div>
             <div class="tl-place"><a href="https://mattori.nl" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--right-text-muted)">mattori.nl</a>, Haarlem</div>
+          </div>
+        </div>
+
+        <!-- 3D4M -->
+        <div class="tl-item offset-left" style="padding-right:30%;">
+          <div class="tl-card">
+            <div class="tl-type" data-i18n="tl.work">werk</div>
+            <div class="tl-years">2026 <span>&#10141;</span> <span data-i18n="tl.now">nu</span></div>
+            <div class="tl-role">Head of Marketing</div>
+            <div class="tl-place"><a href="https://3d4m.com" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--right-text-muted)">3d4m.com</a>, Haarlem</div>
           </div>
         </div>
 
@@ -652,40 +701,40 @@
 
     <!-- VAARDIGHEDEN -->
     <div class="vaard-section">
-      <div class="vaard-label">Vaardigheden</div>
+      <div class="vaard-label" data-i18n="skills.title">Vaardigheden</div>
 
       <div class="vaard-content">
 
         <div class="skill-type-label">soft skills</div>
 
-        <div class="skill-row"><span class="skill-name">zelfstandig &amp; verantwoordelijk</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">georganiseerd &amp; gestructureerd</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">creatief &amp; innovatief</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">communicatief</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">flexibel &amp; aanpassingsvermogen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">leidinggeven &amp; samenwerken</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.independent">zelfstandig &amp; verantwoordelijk</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.organised">georganiseerd &amp; gestructureerd</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.creative">creatief &amp; innovatief</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.communicative">communicatief</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.flexible">flexibel &amp; aanpassingsvermogen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.leadership">leidinggeven &amp; samenwerken</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
 
         <div class="skill-type-label hard">hard skills</div>
 
-        <div class="skill-row"><span class="skill-name">webshop ontwikkeling</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">data gedreven</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.webshop">webshop ontwikkeling</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.data">data gedreven</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
         <div class="skill-row"><span class="skill-name">branding</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">AI-toepassingen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">communicatie <svg style="width:12px;height:12px;vertical-align:-1px;display:inline" viewBox="0 0 24 24"><path fill="var(--right-text-muted)" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">foto- en videografie</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">grafisch ontwerpen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">3D-modelleren &amp; -printen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.ai">AI-toepassingen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-row"><span class="skill-name"><span data-i18n="skill.communication">communicatie</span> <svg style="width:12px;height:12px;vertical-align:-1px;display:inline" viewBox="0 0 24 24"><path fill="var(--right-text-muted)" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.photo">foto- en videografie</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.graphic">grafisch ontwerpen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="skill.3d">3D-modelleren &amp; -printen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
         <div class="skill-row"><span class="skill-name">copywriting</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
         <div class="skill-row"><span class="skill-name">marketing</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
         <div class="skill-row"><span class="skill-name">sales</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">communicatie &#9742;</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-row"><span class="skill-name"><span data-i18n="skill.communication">communicatie</span> &#9742;</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
 
         <div class="skill-row special">
-          <span class="skill-name">spreken en schrijven</span>
+          <span class="skill-name" data-i18n="skill.languages">spreken en schrijven</span>
           <span class="skill-val"><span class="flag">&#x1F1F3;&#x1F1F1;</span> &nbsp;<span class="flag">&#x1F1EC;&#x1F1E7;</span></span>
         </div>
         <div class="skill-row special">
-          <span class="skill-name">programmeertalen</span>
+          <span class="skill-name" data-i18n="skill.programming">programmeertalen</span>
           <div class="prog-langs">
             <span class="prog-lang">HTML</span>
             <span class="prog-lang">CSS</span>
@@ -695,7 +744,7 @@
           </div>
         </div>
         <div class="skill-row special">
-          <span class="skill-name">rijbewijs en auto</span>
+          <span class="skill-name" data-i18n="skill.license">rijbewijs en auto</span>
           <span class="checkmark">&#10003;</span>
         </div>
 
@@ -707,16 +756,97 @@
 
 </div>
 
-<button class="download-btn" onclick="downloadPDF()">
-  <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-  Download PDF
-</button>
+<div class="actions">
+  <div class="lang-switch" role="group" aria-label="Taal / Language">
+    <button type="button" data-lang="nl" aria-pressed="true" lang="nl" title="Nederlands">NL</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+  </div>
+  <button class="download-btn" onclick="downloadPDF()">
+    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+    Download PDF
+  </button>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+/* ═══ Taal: Nederlands staat in de HTML, Engels hieronder (zelfde sleutels als data-i18n) ═══ */
+const EN = {
+  'contact.phone': '+31 6 18134141',
+  'contact.dob': '9 March 1996',
+
+  'profile.title': 'Profile',
+  'profile.p1': 'After secondary school I started studying Computer Science, but soon realised my passion lay in e-commerce, branding and product presentation. After my first year, I spent six years at Apple, where I further developed my soft skills and gained experience with customer journeys and branding.',
+  'profile.p2': 'At the same time, I built my own brand, sharpening my entrepreneurship and hard skills: from product development, marketing, logistics and administration to graphic design, event organisation and building websites.',
+  'profile.p3': 'This combination makes me versatile: I know how to create a distinctive customer journey and optimise conversion. After five years as a full-time entrepreneur, I chose to join a team again in April 2026. As Head of Marketing at 3D4M, I now put that experience to work alongside colleagues, towards shared goals.',
+
+  'hobbies.title': 'Hobbies',
+  'hobbies.3d': '3D Printing',
+
+  'timeline.title': 'Timeline',
+  'tl.havo': 'Secondary school (HAVO)',
+  'tl.propedeuse': 'first-year diploma',
+  'tl.hbo': 'Computer Science',
+  'tl.hbo.place': 'Leiden University of Applied Sciences',
+  'tl.work': 'work',
+  'tl.mattise': 'Owner, accessories brand',
+  'tl.mattori': 'Owner, online store',
+  'tl.now': 'now',
+
+  'skills.title': 'Skills',
+  'skill.independent': 'independent & responsible',
+  'skill.organised': 'organised & structured',
+  'skill.creative': 'creative & innovative',
+  'skill.communicative': 'communicative',
+  'skill.flexible': 'flexible & adaptable',
+  'skill.leadership': 'leadership & teamwork',
+  'skill.webshop': 'e-commerce development',
+  'skill.data': 'data-driven',
+  'skill.ai': 'AI applications',
+  'skill.communication': 'communication',
+  'skill.photo': 'photography & videography',
+  'skill.graphic': 'graphic design',
+  'skill.3d': '3D modelling & printing',
+  'skill.languages': 'speaking & writing',
+  'skill.programming': 'programming languages',
+  'skill.license': 'driving licence & car'
+};
+
+const i18nEls = document.querySelectorAll('[data-i18n]');
+const NL = new Map();
+i18nEls.forEach(el => NL.set(el, el.textContent));
+let currentLang = 'nl';
+
+function setLang(lang, updateUrl) {
+  currentLang = lang === 'en' ? 'en' : 'nl';
+  document.documentElement.lang = currentLang;
+  i18nEls.forEach(el => {
+    const en = EN[el.dataset.i18n];
+    el.textContent = currentLang === 'en' && en != null ? en : NL.get(el);
+  });
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang));
+  });
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', currentLang);
+    history.replaceState(null, '', url);
+  }
+}
+
+document.querySelectorAll('.lang-switch button').forEach(b => {
+  b.addEventListener('click', () => setLang(b.dataset.lang, true));
+});
+
+// Startaal: ?lang=en of ?lang=nl in de link, anders Nederlands als de browser Nederlands kent
+(function () {
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  const browserNl = (navigator.languages || [navigator.language]).some(l => /^nl\b/i.test(l || ''));
+  setLang(fromUrl === 'en' || fromUrl === 'nl' ? fromUrl : (browserNl ? 'nl' : 'en'), false);
+})();
+
 function downloadPDF() {
-  const btn = document.querySelector('.download-btn');
+  const btn = document.querySelector('.actions');
   btn.style.display = 'none';
   const cv = document.querySelector('.cv');
 
@@ -799,7 +929,7 @@ function downloadPDF() {
     const pdf = new jsPDF({ unit: 'mm', format: [pdfW, pdfH], orientation: 'portrait' });
     const imgData = canvas.toDataURL('image/jpeg', 1.0);
     pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
-    pdf.save('CV - Vince Kramers.pdf');
+    pdf.save(currentLang === 'en' ? 'CV - Vince Kramers (EN).pdf' : 'CV - Vince Kramers.pdf');
     btn.style.display = 'flex';
   });
 }
