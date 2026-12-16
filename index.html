@@ -43,15 +43,6 @@
       border: 0.5px solid rgba(0,0,0,0.15);
       border-radius: 8px;
     }
-    .cv.pdf-mode {
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-    }
-    .cv.pdf-mode .left,
-    .cv.pdf-mode .right {
-      border-radius: 0 !important;
-    }
 
     /* ═══ LEFT COLUMN ═══ */
     .left {
@@ -421,44 +412,12 @@
       .left-cta { display: none; }
     }
 
-    /* ═══ Knop rechtsonder: download ═══ */
-    .actions {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      z-index: 100;
-    }
-
-    /* ═══ Download button ═══ */
-    .download-btn {
-      background: var(--left-bg);
-      color: var(--left-text);
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
-    .download-btn svg { width: 16px; height: 16px; fill: var(--left-text); }
-
     /* ═══ Print ═══ */
     @media print {
       body { background: white; padding: 0; margin: 0; }
       .cv { box-shadow: none; border: none; border-radius: 0; width: 100%; min-height: 100vh; }
       .left { border-radius: 0; }
       .right { border-radius: 0; }
-      .actions { display: none; }
 
       @page {
         size: A4;
@@ -726,106 +685,6 @@
 
 
 </div>
-
-<div class="actions">
-  <button class="download-btn" onclick="downloadPDF()">
-    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-    Download PDF
-  </button>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-function downloadPDF() {
-  const btn = document.querySelector('.actions');
-  btn.style.display = 'none';
-  const cv = document.querySelector('.cv');
-
-  // Temporarily remove border and border-radius for PDF
-  cv.classList.add('pdf-mode');
-
-  // Fix timeline: per-card adjustments for PDF
-  const tlItems = cv.querySelectorAll('.tl-item');
-  const origTlTransforms = [];
-  const pdfShifts = [20, 0, 0, 0, -20]; // px: blok1 down, blok5 up
-  tlItems.forEach((item, i) => {
-    origTlTransforms.push(item.style.transform);
-    if (pdfShifts[i]) item.style.transform = 'translateY(' + pdfShifts[i] + 'px)';
-  });
-
-  // Fix SVG curve: shift down in PDF
-  const curveSvg = cv.querySelector('.curve-svg');
-  const origSvgTop = curveSvg.style.top;
-  curveSvg.style.top = '-34px';
-
-  // Fix "curriculum vitae" text kerning for html2canvas
-  const cvLabel = cv.querySelector('.cv-label');
-  const origLetterSpacing = cvLabel.style.letterSpacing;
-  cvLabel.style.letterSpacing = '2px';
-  cvLabel.style.wordSpacing = '0px';
-
-  // Fix SVG icons: set explicit width/height for html2canvas
-  const svgs = cv.querySelectorAll('svg[viewBox]');
-  const origSvgAttrs = [];
-  svgs.forEach(svg => {
-    origSvgAttrs.push({ w: svg.getAttribute('width'), h: svg.getAttribute('height') });
-    const box = svg.getBoundingClientRect();
-    svg.setAttribute('width', Math.round(box.width));
-    svg.setAttribute('height', Math.round(box.height));
-  });
-
-  // Fix profile photo: replace img with canvas to handle object-fit
-  const img = document.querySelector('.photo img');
-  const photoCanvas = document.createElement('canvas');
-  const pw = img.offsetWidth, ph = img.offsetHeight;
-  photoCanvas.width = pw * 3; photoCanvas.height = ph * 3;
-  const pctx = photoCanvas.getContext('2d');
-  const nw = img.naturalWidth, nh = img.naturalHeight;
-  const ratio = Math.max(pw / nw, ph / nh);
-  const sw = nw * ratio, sh = nh * ratio;
-  pctx.drawImage(img, (pw * 3 - sw * 3) / 2, 0, sw * 3, sh * 3);
-  photoCanvas.style.cssText = 'width:' + pw + 'px;height:' + ph + 'px;border-radius:12px;display:block;';
-  img.style.display = 'none';
-  img.parentElement.appendChild(photoCanvas);
-
-  const cvW = cv.offsetWidth;
-  const cvH = cv.offsetHeight;
-
-  html2canvas(cv, {
-    scale: 3,
-    useCORS: true,
-    backgroundColor: null,
-    width: cvW,
-    height: cvH
-  }).then(canvas => {
-    // Restore everything
-    cv.classList.remove('pdf-mode');
-    tlItems.forEach((item, i) => { item.style.transform = origTlTransforms[i] || ''; });
-    curveSvg.style.top = origSvgTop;
-    cvLabel.style.letterSpacing = origLetterSpacing;
-    cvLabel.style.wordSpacing = '';
-    svgs.forEach((svg, i) => {
-      if (origSvgAttrs[i].w) svg.setAttribute('width', origSvgAttrs[i].w);
-      else svg.removeAttribute('width');
-      if (origSvgAttrs[i].h) svg.setAttribute('height', origSvgAttrs[i].h);
-      else svg.removeAttribute('height');
-    });
-    photoCanvas.remove();
-    img.style.display = '';
-    // Create PDF matching exact CV dimensions
-    const pxToMm = 25.4 / 96;
-    const pdfW = cvW * pxToMm;
-    const pdfH = cvH * pxToMm;
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ unit: 'mm', format: [pdfW, pdfH], orientation: 'portrait' });
-    const imgData = canvas.toDataURL('image/jpeg', 1.0);
-    pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
-    pdf.save('CV - Vince Kramers.pdf');
-    btn.style.display = 'flex';
-  });
-}
-</script>
 
 </body>
 </html>
